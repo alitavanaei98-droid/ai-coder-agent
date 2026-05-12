@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "agentId": "com.agentictower.core.scrubber",
+    "version": "1.0.0",
+    "displayName": "Scrubber Agent",
+    "description": "Cleans raw data."
+  },
+  "interface": {
+    "inputs": {
+      "input_url": {
+        "description": "URL to the raw data file.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    },
+    "outputs": {
+      "output_url": {
+        "description": "URL to the scrubbed data file.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    }
+  },
+  "execution": {
+    "runtime": "agentic-tower-scrubber:1.0.0",
+    "temporal": {
+      "taskQueue": "SCRUBBER_TASK_QUEUE",
+      "activityName": "ScrubDataActivity"
+    }
+  }
+}

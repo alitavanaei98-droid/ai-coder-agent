@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "agentId": "com.agentictower.core.image_analyzer",
+    "version": "1.0.0",
+    "displayName": "Image Analyzer",
+    "description": "Analyzes image content from a given source."
+  },
+  "interface": {
+    "inputs": {
+      "sourceURL": {
+        "description": "URL to the scrubbed data file.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    },
+    "outputs": {
+      "analysis_url": {
+        "description": "URL to the image analysis results.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    }
+  },
+  "execution": {
+    "runtime": "agentic-tower-image-analyzer:1.0.0",
+    "temporal": {
+      "taskQueue": "IMAGE_ANALYSIS_TASK_QUEUE",
+      "activityName": "AnalyzeImagesActivity"
+    }
+  }
+}

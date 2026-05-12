@@ -1,0 +1,37 @@
+# agentic-tower/config.yaml
+# Central configuration for the Agentic Tower application.
+
+temporal:
+  host_port: "localhost:7233"
+  task_queue: "AGENTIC_TOWER_TASK_QUEUE"
+
+  # TLS settings for connecting to the Temporal server.
+  # Set 'enabled' to false to connect without TLS for simple local testing.
+  tls:
+    enabled: true
+    cert_path: "certs/client.pem"
+    key_path: "certs/client.key"
+    ca_path: "certs/ca.pem"
+    server_name: "temporal-server" # Must match the CN in the server's certificate
+
+registry:
+  # The directory where agent manifests are stored.
+  manifests_dir: "manifests"
+
+# (New) Configuration for the PostgreSQL Job Ledger.
+ledger:
+  host: "localhost"
+  port: 5433 # Mapped to 5432 in docker-compose
+  user: "tower"
+  password: "tower"
+  dbname: "agentic_tower_ledger"
+  sslmode: "disable" # Use "require" for production with TLS
+
+# (New) Configuration for the MinIO/S3 Artifact Store.
+artifact_store:
+  MINIO_ENDPOINT: "46.4.201.221:9000"
+  access_key_id: "wFJ8Pq1HR4QnUCSo63Fs"
+  secret_access_key: "EEXNdSfVa2bsQI6VxEWlr5YGHsSlLLI3Ckm9dCGK"
+  use_ssl: false
+  bucket_name: "ai-coder"
+

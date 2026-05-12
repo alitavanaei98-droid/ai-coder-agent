@@ -1,0 +1,5 @@
+{
+  "identity": { "agentId": "com.agentictower.system.ai_coder", "version": "1.o.0", "displayName": "AI Coder", "description": "Generates Temporal Workflow Go code from a blueprint manifest." },
+  "interface": { "inputs": { "blueprint_url": { "description": "URL to the blueprint.yml file on CDN.", "required": true, "schema": { "type": "string", "format": "uri" } } }, "outputs": { "generated_code_url": { "description": "URL to the generated workflow Go file on CDN.", "schema": { "type": "string", "format": "uri" } } } },
+  "execution": { "runtime": "agentic-tower-ai-coder:1.0.0", "command": "./agent", "resources": { "cpu": "500m", "memory": "128Mi" } }
+}

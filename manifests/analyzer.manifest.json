@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "agentId": "com.agentictower.core.analyzer",
+    "version": "1.0.0",
+    "displayName": "Analyzer Agent",
+    "description": "Analyzes scrubbed data."
+  },
+  "interface": {
+    "inputs": {
+      "scrubbed_data_url": {
+        "description": "URL to the scrubbed data file.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    },
+    "outputs": {
+      "analysis_url": {
+        "description": "URL to the final analysis file.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    }
+  },
+  "execution": {
+    "runtime": "agentic-tower-analyzer:1.0.0",
+    "temporal": {
+      "taskQueue": "ANALYZER_TASK_QUEUE",
+      "activityName": "AnalyzeDataActivity"
+    }
+  }
+}

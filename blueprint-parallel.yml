@@ -1,0 +1,29 @@
+workflowName: "ParallelAnalysisWorkflow"
+
+inputs:
+  - name: "jobID"
+    type: "string"
+
+steps:
+  - name: "ScrubInitialData"
+    agentId: "com.agentictower.core.scrubber"
+    inputs:
+      jobID: "workflow.inputs.jobID"
+
+  - name: "ParallelAnalysis"
+    parallel:
+      - name: "AnalyzeText"
+        agentId: "com.agentictower.core.text_analyzer"
+        inputs:
+          sourceURL: "steps.ScrubInitialData"
+
+      - name: "AnalyzeImages"
+        agentId: "com.agentictower.core.image_analyzer"
+        inputs:
+          sourceURL: "steps.ScrubInitialData"
+
+  - name: "GenerateReport"
+    agentId: "com.agentictower.core.report_generator"
+    inputs:
+      textAnalysisURL: "steps.ParallelAnalysis.AnalyzeText"
+      imageAnalysisURL: "steps.ParallelAnalysis.AnalyzeImages"

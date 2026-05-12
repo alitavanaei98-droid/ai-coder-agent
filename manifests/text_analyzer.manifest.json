@@ -1,0 +1,29 @@
+{
+  "identity": {
+    "agentId": "com.agentictower.core.text_analyzer",
+    "version": "1.0.0",
+    "displayName": "Text Analyzer",
+    "description": "Analyzes textual content from a given source."
+  },
+  "interface": {
+    "inputs": {
+      "sourceURL": {
+        "description": "URL to the scrubbed data file.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    },
+    "outputs": {
+      "analysis_url": {
+        "description": "URL to the text analysis results.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    }
+  },
+  "execution": {
+    "runtime": "agentic-tower-text-analyzer:1.0.0",
+    "temporal": {
+      "taskQueue": "TEXT_ANALYSIS_TASK_QUEUE",
+      "activityName": "AnalyzeTextActivity"
+    }
+  }
+}

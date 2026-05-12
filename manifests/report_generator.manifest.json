@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "agentId": "com.agentictower.core.report_generator",
+    "version": "1.0.0",
+    "displayName": "Report Generator",
+    "description": "Generates a final report from multiple analysis inputs."
+  },
+  "interface": {
+    "inputs": {
+      "textAnalysisURL": {
+        "description": "URL to the text analysis results.",
+        "schema": { "type": "string", "format": "uri" }
+      },
+      "imageAnalysisURL": {
+        "description": "URL to the image analysis results.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    },
+    "outputs": {
+      "report_url": {
+        "description": "URL to the final generated report.",
+        "schema": { "type": "string", "format": "uri" }
+      }
+    }
+  },
+  "execution": {
+    "runtime": "agentic-tower-report-generator:1.0.0",
+    "temporal": {
+      "taskQueue": "REPORTING_TASK_QUEUE",
+      "activityName": "GenerateReportActivity"
+    }
+  }
+}

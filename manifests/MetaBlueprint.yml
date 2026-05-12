@@ -1,0 +1,11 @@
+targetFile: "main.go"
+
+actions:
+  - type: REMOVE_LINE
+    matchPattern: "masterWorker.RegisterActivity(master.GenerateBlueprintActivity)"
+
+  - type: REMOVE_LINE
+    matchPattern: "masterWorker.RegisterActivity(master.SaveBlueprintActivity)"
+
+  - type: REMOVE_LINE
+    matchPattern: "masterWorker.RegisterActivity(master.GenerateDiagramsActivity)"

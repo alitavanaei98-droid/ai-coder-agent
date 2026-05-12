@@ -1,0 +1,26 @@
+{
+    "name": "tester_agent",
+    "version": "1.0.0",
+    "description": "An agent that automatically generates a Go test file using the Temporal Test Suite for a given blueprint.",
+    "protocol_version": "1.0",
+    "activity_name": "GenerateTestHarnessActivity",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "blueprint": {
+                "type": "*bmt.Blueprint"
+            },
+            "generated_workflow_name": {
+                "type": "string"
+            }
+        }
+    },
+    "output_schema": {
+        "type": "object",
+        "properties": {
+            "go_test_file_url": {
+                "type": "string"
+            }
+        }
+    }
+}

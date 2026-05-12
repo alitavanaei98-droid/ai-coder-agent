@@ -1,0 +1,63 @@
+# testdata/user_api_scenario.yaml
+imposters:
+  - name: "Get User Success"
+    request:
+      method: "GET"
+      path: "^/users/[0-9a-f-]+$" # Regex to match any UUID-like ID
+    response:
+      status: 200
+      headers:
+        Content-Type: ["application/json"]
+      # Body can be loaded from a separate "golden file"
+      body_from_file: "testdata/get_user_success.json"
+
+  - name: "Get User Not Found"
+    request:
+      method: "GET"
+      path: "^/users/not-found$"
+    response:
+      status: 404
+      headers:
+        Content-Type: ["application/json"]
+      body: '{"error": "user not found"}'
+
+  - name: "Create User Success"
+    request:
+      method: "POST"
+      path: "^/users$"
+      headers:
+        # Ensures the client is sending the correct content type
+        Content-Type: ["application/json"]
+      # Ensures the request body has the required structure and values
+      body_json: |
+        {
+          "name": "Jane Doe",
+          "email": "jane.doe@example.com"
+        }
+    response:
+      status: 201
+      headers:
+        Content-Type: ["application/json"]
+      body: |
+        {
+          "id": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+          "name": "Jane Doe",
+          "email": "jane.doe@example.com",
+          "created_at": "2023-10-27T10:00:00Z"
+        }
+      # Simulate a realistic network/processing delay
+      delay: "50ms"
+
+  - name: "Search Users by Role"
+    request:
+      method: "GET"
+      path: "^/users$"
+      # Matches requests like /users?role=admin&active=true
+      query_params:
+        role: ["admin"]
+        active: ["true"]
+    response:
+      status: 200
+      headers:
+        Content-Type: ["application/json"]
+      body_from_file: "testdata/search_users_admin.json"

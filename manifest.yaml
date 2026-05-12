@@ -1,0 +1,58 @@
+identity:
+  agentId: "com.agentictower.core.languagenormalizer"
+  version: "1.0.0"
+  displayName: "Language Normalizer"
+  description: "Translates article text to English using an external API."
+
+interface:
+  inputs:
+    input_data:
+      description: "URL to the raw article content on CDN."
+      required: true
+      schema: { "type": "string", "format": "uri" }
+  outputs:
+    normalized_data:
+      description: "URL to the normalized article content on CDN."
+      schema: { "type": "string", "format": "uri" }
+  config:
+    api_key_secret_name:
+      description: "Name of the secret containing the translation API key."
+      schema: { "type": "string" }
+
+execution:
+  runtime: "go:1.22"
+  command: ["./agent-binary", "run"]
+  resources: { "cpu": "250m", "memory": "256Mi" }
+
+supportedInterfaces:
+  # Explicitly lists all communication protocols this agent can use
+  - type: "temporal_activity"
+    taskQueue: "language-normalization-queue"
+  - type: "http_post"
+    endpoint: "/execute"
+    port: 8080
+  - type: "grpc_service"
+    serviceName: "LanguageNormalizerService"
+    port: 50051
+  - type: "nats_subscribe"
+    topic: "jobs.normalize_language"
+  - type: "sftp_watch" # For specialized data ingestion agents
+    directory: "/incoming"
+
+testingSuite:
+  standardScenarios:
+    - name: "happy_path_http"
+      description: "Tests a standard translation via HTTP POST."
+      interfaceType: "http_post"
+      mockInputUrl: "cdn://tests/b1/happy_path_input.json"
+      expectedOutputUrl: "cdn://tests/b1/happy_path_output.json"
+    - name: "invalid_input_grpc"
+      description: "Tests the agent's gRPC response to a missing 'original_text' field."
+      interfaceType: "grpc_service"
+      mockInputUrl: "cdn://tests/b1/invalid_input.json"
+      expectedStatus: "FAILED_VALIDATION"
+    - name: "api_failure_temporal"
+      description: "Tests the agent's Temporal Activity response when the external translation API fails."
+      interfaceType: "temporal_activity"
+      mockInputUrl: "cdn://tests/b1/happy_path_input.json"
+      expectedStatus: "FAILED_EXECUTION"

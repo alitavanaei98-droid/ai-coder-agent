@@ -1,0 +1,9 @@
+workflowName: "DataProcessingWorkflow"
+inputs:
+  - name: "jobID"
+    type: "string"
+steps:
+  - name: "ScrubData"
+    agentId: "com.agentictower.core.scrubber"
+    inputs:
+      jobID: "workflow.inputs.jobID"

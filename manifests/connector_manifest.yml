@@ -1,0 +1,5 @@
+{
+  "identity": { "agentId": "com.agentictower.core.connector", "version": "1.0.0", "displayName": "Data Format Connector", "description": "A generic agent that transforms data from one format to another based on a provided recipe." },
+  "interface": { "inputs": { "input_data_url": { "description": "URL to the source data file on CDN.", "required": true, "schema": { "type": "string", "format": "uri" } }, "transformation_recipe": { "description": "The transformation logic to apply (e.g., 'JSON_TO_CSV').", "required": true, "schema": { "type": "string" } } }, "outputs": { "output_data_url": { "description": "URL to the transformed output data on CDN.", "schema": { "type": "string", "format": "uri" } } } },
+  "execution": { "runtime": "agentic-tower-connector:1.0.0", "command": "./agent", "resources": { "cpu": "100m", "memory": "64Mi" } }
+}
